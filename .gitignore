@@ -9,3 +9,6 @@ __pycache__/
 /ac_app/GridTalk/config/GridTalk_Aliases.ini
 /ac_app/GridTalk/config/Aliases.ini
 /ac_app/GridTalk/config/Aliases.ini.tmp
+
+# Original game screenshots (they show real names); anonymised copies live in site/images
+/docs/Assetto Corsa Screenshot *

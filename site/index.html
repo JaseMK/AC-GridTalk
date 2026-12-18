@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head }}
+    <title>GridTalk: TeamSpeak overlay for Assetto Corsa</title>
+    <meta name="description" content="GridTalk is a free overlay for Assetto Corsa that lists everyone in your TeamSpeak channel and shows who is talking, on a monitor or in VR. Works with TeamSpeak 3, 5 and 6.">
+</head>
+<body>
+{{> header }}
+<main id="main" class="container py-4">
+
+    <section class="card section-card intro mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="visually-hidden">GridTalk</h1>
+                    <p class="lede">GridTalk is a small overlay for Assetto Corsa. It lists everyone in your TeamSpeak channel and shows who is talking.</p>
+                    <div class="alert alert-success vr-note mb-4" role="note">
+                        <strong>Works in VR.</strong> GridTalk is an Assetto Corsa app, so it appears in your headset alongside the game’s other apps, as well as on a monitor. Some TeamSpeak notifier tools can’t be seen in VR.
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a class="btn btn-success btn-lg" href="#install">Download {{ version }}</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="changelog.html">Changelog</a>
+                    </div>
+                    <p class="small text-body-secondary mb-0">Free and open source. Windows only. Works with TeamSpeak 3, 5 and 6, on a monitor or in VR.</p>
+                </div>
+                <div class="col-lg-5">
+                    <figure class="demo mb-0">
+                        <div class="demo-screen">
+                            <div class="overlay" data-overlay role="img"
+                                 aria-label="Example of the GridTalk overlay: six people in a TeamSpeak channel, each with a light that turns green while they talk.">
+                                <div class="overlay-title">GridTalk</div>
+                                <ul class="overlay-rows">
+                                    <li class="overlay-row" data-who="Alex"><span class="lamp"></span>Alex</li>
+                                    <li class="overlay-row" data-who="Jordan"><span class="lamp"></span>Jordan</li>
+                                    <li class="overlay-row is-talking" data-who="Marco"><span class="lamp"></span>Marco</li>
+                                    <li class="overlay-row" data-who="Priya"><span class="lamp"></span>Priya</li>
+                                    <li class="overlay-row" data-who="Sam"><span class="lamp"></span>Sam (you)</li>
+                                    <li class="overlay-row" data-who="Tom"><span class="lamp"></span>Tom</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <figcaption class="small text-body-secondary mt-2">Example of the overlay. A light turns green while that person is talking.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- if-image monitor.jpg -->
+    <section class="card section-card mb-4" id="screenshots">
+        <div class="card-header"><h2>Screenshots</h2></div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-12">
+                    <figure class="shot mb-0">
+                        <a href="images/monitor-full.jpg" data-shot data-title="GridTalk on a monitor">
+                            <img class="img-fluid rounded border" src="images/monitor.jpg" width="1300" height="680" loading="lazy"
+                                 alt="GridTalk in Assetto Corsa on a monitor: six names in the lower left of the screen, one of them lit green.">
+                        </a>
+                        <figcaption class="small text-body-secondary mt-2">On a monitor: the overlay in the lower left of the screen.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-12">
+                    <figure class="shot mb-0">
+                        <a href="images/vr-full.jpg" data-shot data-title="GridTalk in VR">
+                            <img class="img-fluid rounded border" src="images/vr.jpg" width="1300" height="680" loading="lazy"
+                                 alt="GridTalk in Assetto Corsa in VR: the overlay appears as a panel in the cockpit, with two people talking.">
+                        </a>
+                        <figcaption class="small text-body-secondary mt-2">In VR: the overlay appears as a panel in the cockpit.</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <p class="small text-body-secondary mt-3 mb-0">Select a screenshot to see the whole screen. Names have been changed.</p>
+        </div>
+    </section>
+    <!-- end-if -->
+
+    <section class="card section-card mb-4" id="how-it-works">
+        <div class="card-header"><h2>How it works</h2></div>
+        <div class="card-body">
+            <p>GridTalk has two parts. A connector reads your TeamSpeak channel and sends it to the overlay in Assetto Corsa. Both run on your PC and talk to each other locally (<code>127.0.0.1</code>, UDP port 9999); nothing is sent over the internet.</p>
+
+            <div class="flow" role="img" aria-label="TeamSpeak, then a GridTalk connector, then the GridTalk overlay in Assetto Corsa.">
+                <span class="flow-box"><span class="flow-name">TeamSpeak</span></span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-box"><span class="flow-name">Connector</span><span class="flow-note">TS3 plugin or TS6 Relay</span></span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-box"><span class="flow-name">GridTalk overlay</span><span class="flow-note">in Assetto Corsa</span></span>
+            </div>
+
+            <h3>Features</h3>
+            <ul class="mb-0">
+                <li>Shows everyone in your current TeamSpeak channel, with a light that turns green while they talk.</li>
+                <li>Works in VR as well as on a monitor.</li>
+                <li>Updates as people join, leave or rename themselves.</li>
+                <li>Sizes itself to the channel, up to 24 names.</li>
+                <li>Adjustable background opacity and size (50% to 200%).</li>
+                <li>Optional aliases, to show a short name instead of someone’s TeamSpeak name.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="card section-card mb-4" id="install">
+        <div class="card-header"><h2>Download and install</h2></div>
+        <div class="card-body">
+            <p>Latest version: <strong>{{ version }}</strong>{{ released }}. <a href="{{ releases_url }}">Release page</a></p>
+            <p><strong>Requirements:</strong> Windows; Assetto Corsa (with or without Content Manager); and either the 64-bit TeamSpeak 3 client (3.6) or TeamSpeak 5 or 6.</p>
+
+            <fieldset class="chooser mb-3">
+                <legend class="fs-6 fw-bold">Which TeamSpeak do you use?</legend>
+                <div class="btn-group flex-wrap" role="group">
+                    <input type="radio" class="btn-check" name="teamspeak" id="ts-3" value="ts3" autocomplete="off">
+                    <label class="btn btn-outline-success" for="ts-3">TeamSpeak 3</label>
+                    <input type="radio" class="btn-check" name="teamspeak" id="ts-56" value="ts56" autocomplete="off">
+                    <label class="btn btn-outline-success" for="ts-56">TeamSpeak 5 or 6</label>
+                    <input type="radio" class="btn-check" name="teamspeak" id="ts-unsure" value="unsure" autocomplete="off">
+                    <label class="btn btn-outline-success" for="ts-unsure">Not sure</label>
+                </div>
+            </fieldset>
+
+            <div class="unsure alert alert-secondary">
+                Check the version number in TeamSpeak’s <em>About</em> window, or in Windows under <em>Settings → Apps → Installed apps</em>. It starts with 3, 5 or 6.
+            </div>
+
+            <div class="step step-app">
+                <h3><span class="step-number">Step 1:</span> Install the Assetto Corsa app</h3>
+                <p>Required for everyone.</p>
+                <a class="btn btn-success download" href="{{ app_url }}">
+                    <span class="download-name">Download {{ app_name }}</span>
+                    <span class="download-size">{{ app_size }}</span>
+                </a>
+                <ol class="mb-0">
+                    <li>Extract the zip into your Assetto Corsa folder (for Steam, usually <code>C:\Program Files (x86)\Steam\steamapps\common\assettocorsa</code>). This creates <code>apps\python\GridTalk</code>. Content Manager users can drag the zip onto Content Manager instead.</li>
+                    <li>Enable GridTalk in the Python apps list. Content Manager: <em>Settings → Assetto Corsa → Python apps</em>. Original launcher: <em>Options → General → UI Modules</em>.</li>
+                    <li>In a session, open GridTalk from the apps bar on the right of the screen.</li>
+                </ol>
+            </div>
+
+            <div class="step step-ts3">
+                <h3><span class="step-number">Step 2:</span> Install the TeamSpeak 3 plugin</h3>
+                <p>Only for TeamSpeak 3.</p>
+                <a class="btn btn-success download" href="{{ ts3_url }}">
+                    <span class="download-name">Download {{ ts3_name }}</span>
+                    <span class="download-size">{{ ts3_size }}</span>
+                </a>
+                <ol>
+                    <li>Close TeamSpeak, then double-click the downloaded file.</li>
+                    <li>TeamSpeak’s installer warns that the package is unsigned. Continue to install.</li>
+                    <li>Start TeamSpeak and check that <strong>Assetto Corsa Notifier</strong> is enabled under <em>Tools → Options → Addons</em>. The plugin runs whenever TeamSpeak does.</li>
+                </ol>
+                <details class="mb-0">
+                    <summary>Installing the plugin manually</summary>
+                    <p class="mt-2 mb-0">A <code>.ts3_plugin</code> file is a zip. Rename it to <code>.zip</code>, copy <code>plugins\assetto_corsa_notifier.dll</code> into <code>%APPDATA%\TS3Client\plugins</code>, and restart TeamSpeak.</p>
+                </details>
+            </div>
+
+            <div class="step step-ts56">
+                <h3><span class="step-number">Step 2:</span> Install the TS6 Relay</h3>
+                <p>Only for TeamSpeak 5 and 6, which don’t support plugins. The GridTalk TS6 Relay is a small tray app (no installer) that reads your channel through TeamSpeak’s <em>Remote Apps</em> feature.</p>
+                <a class="btn btn-success download" href="{{ relay_url }}">
+                    <span class="download-name">Download {{ relay_name }}</span>
+                    <span class="download-size">{{ relay_size }}</span>
+                </a>
+                <ol>
+                    <li>Save the file somewhere permanent, for example <code>Documents\GridTalk</code>, and double-click it. If Windows warns that it’s unsigned, choose <em>More info → Run anyway</em>.</li>
+                    <li>TeamSpeak asks whether to allow <strong>GridTalk</strong> as a Remote App. Allow it (you’re only asked once).</li>
+                    <li>The relay runs in the notification area (possibly under the <strong>^</strong> arrow). Its icon’s light is green while your channel is being sent to the overlay, and grey otherwise.</li>
+                    <li>Click the icon and tick <strong>Start with Windows</strong> to start it automatically. Otherwise, start it yourself before racing.</li>
+                </ol>
+                <!-- if-image relay-tray.png -->
+                <figure class="shot mb-3">
+                    <a href="images/relay-tray.png" data-shot data-title="The TS6 Relay’s icon and menu">
+                        <img class="img-fluid rounded border shot-small" src="images/relay-tray.png" loading="lazy"
+                             alt="The GridTalk TS6 Relay icon and its menu in the Windows notification area.">
+                    </a>
+                    <figcaption class="small text-body-secondary mt-2">The relay’s icon and menu.</figcaption>
+                </figure>
+                <!-- end-if -->
+                <p class="small text-body-secondary mb-0">TeamSpeak’s <em>Remote Apps</em> setting (<em>Settings → Remote Apps</em>) must be on; it is by default. TeamSpeak and the relay can be started in either order.</p>
+            </div>
+
+            <div class="accordion mt-4" id="install-more">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#upgrading" aria-expanded="false" aria-controls="upgrading">Upgrading</button>
+                    </h3>
+                    <div id="upgrading" class="accordion-collapse collapse" data-bs-parent="#install-more">
+                        <div class="accordion-body">
+                            Download the new files and repeat steps 1 and 2; the new files replace the old ones. For the TS6 Relay, choose <em>Exit</em> from its icon before replacing the <code>.exe</code>. If the new file has a different name or location, tick <strong>Start with Windows</strong> again.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uninstalling" aria-expanded="false" aria-controls="uninstalling">Uninstalling</button>
+                    </h3>
+                    <div id="uninstalling" class="accordion-collapse collapse" data-bs-parent="#install-more">
+                        <div class="accordion-body">
+                            <ul class="mb-0">
+                                <li><strong>Assetto Corsa app:</strong> delete <code>apps\python\GridTalk</code> from the Assetto Corsa folder.</li>
+                                <li><strong>TeamSpeak 3 plugin:</strong> remove it on TeamSpeak’s <em>Addons</em> page.</li>
+                                <li><strong>TS6 Relay:</strong> click its icon, untick <em>Start with Windows</em> and choose <em>Exit</em>. Delete the <code>.exe</code> and the <code>%APPDATA%\GridTalk</code> folder, and remove GridTalk under TeamSpeak’s <em>Settings → Remote Apps</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card section-card mb-4" id="configuration">
+        <div class="card-header"><h2>Configuration</h2></div>
+        <div class="card-body">
+            <p>In Content Manager, open <em>Settings → Assetto Corsa → Python app settings → GridTalk</em>. Changes apply the next time you start a session.</p>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-top">
+                    <thead class="table-light"><tr><th scope="col">Option</th><th scope="col">Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>Show title</td><td>Turn off to hide the “GridTalk” title. The title bar still appears when you hover over the window, so you can move it.</td></tr>
+                    <tr><td>Background opacity</td><td>0% (fully transparent) to 100%. Only the window background changes, not the name pills. Default 40%.</td></tr>
+                    <tr><td>Speaking hold</td><td>Keeps someone green for up to 10 seconds after they stop talking, so a short word isn’t missed. Default 0 (off).</td></tr>
+                    <tr><td>App scale</td><td>Resizes the overlay from 50% to 200%. Default 100%.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Aliases</h3>
+            <p>The <em>Aliases</em> page, after the main options, lists the people GridTalk has seen (up to 200). Type a name in someone’s <em>Alias</em> box to show that instead of their TeamSpeak name; leave it empty to keep their real name. Aliases belong to a TeamSpeak display name, so if someone renames themselves they need a new alias.</p>
+            <p class="small text-body-secondary mb-0">Without Content Manager, edit <code>apps\python\GridTalk\config\GridTalk.ini</code> (copy the lines from <code>GridTalk_defaults.ini</code>) or <code>GridTalk_Aliases.ini</code> in the same folder.</p>
+            <!-- if-image content-manager-options.png -->
+            <figure class="shot mt-3 mb-0">
+                <a href="images/content-manager-options.png" data-shot data-title="GridTalk’s settings in Content Manager">
+                    <img class="img-fluid rounded border" src="images/content-manager-options.png" loading="lazy" alt="GridTalk’s settings in Content Manager.">
+                </a>
+                <figcaption class="small text-body-secondary mt-2">GridTalk’s settings in Content Manager.</figcaption>
+            </figure>
+            <!-- end-if -->
+        </div>
+    </section>
+
+    <section class="card section-card mb-4" id="troubleshooting">
+        <div class="card-header"><h2>Troubleshooting</h2></div>
+        <div class="card-body">
+            <p>The overlay shows a status message when it isn’t displaying a normal channel list:</p>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-top">
+                    <thead class="table-light"><tr><th scope="col">Message</th><th scope="col">Meaning</th></tr></thead>
+                    <tbody>
+                    <tr><td>Waiting for voice sender</td><td>Nothing received yet. Check that TeamSpeak is running, with the plugin enabled (TeamSpeak 3) or the TS6 Relay running (TeamSpeak 5 or 6).</td></tr>
+                    <tr><td>Allow GridTalk in TeamSpeak (Remote Apps)</td><td>The TS6 Relay is waiting for you to approve it in TeamSpeak.</td></tr>
+                    <tr><td>Voice sender disconnected</td><td>TeamSpeak is running but not connected to a server.</td></tr>
+                    <tr><td>Voice connection lost</td><td>No updates for five seconds: TeamSpeak closed, the plugin was disabled, or the relay exited. Speaking lights are cleared.</td></tr>
+                    <tr><td>Channel is empty</td><td>Connected, but TeamSpeak reported an empty channel.</td></tr>
+                    <tr><td>UDP port unavailable: 9999 (retrying)</td><td>Another program is using port 9999. GridTalk retries every three seconds.</td></tr>
+                    <tr><td>Showing 24 of N users</td><td>Large channel; only the first 24 names are shown.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>TS6 Relay (TeamSpeak 5 and 6)</h3>
+            <ul>
+                <li>Nothing in the overlay: check the relay’s icon is in the notification area and that <em>Remote Apps</em> is on in TeamSpeak’s settings.</li>
+                <li>The icon’s light is green while the relay is sending your channel and grey otherwise; hover over it to see why.</li>
+                <li>If you clicked <em>Deny</em> in TeamSpeak’s prompt, the relay keeps retrying at increasing intervals (up to five minutes). Restart TeamSpeak, then the relay, to get the prompt again.</li>
+                <li>With several server tabs open, the relay follows the tab whose microphone is active.</li>
+            </ul>
+
+            <h3>Logs</h3>
+            <ul>
+                <li>TeamSpeak 3 plugin: <em>Tools → Client Log</em> in TeamSpeak.</li>
+                <li>TS6 Relay: <code>%APPDATA%\GridTalk\relay.log</code> (rewritten each time the relay starts).</li>
+                <li>Assetto Corsa app: <code>Documents\Assetto Corsa\logs\py_log.txt</code>.</li>
+            </ul>
+
+            <h3>Limitations</h3>
+            <p>Only people in your current channel on the active TeamSpeak tab are shown. Names are TeamSpeak names and aren’t matched to cars. Speaking while your microphone is muted is ignored.</p>
+            <p class="small text-body-secondary mb-0">To report a problem, <a href="{{ repo_url }}/issues">open an issue on GitHub</a>.</p>
+        </div>
+    </section>
+
+    <section class="card section-card mb-4" id="changes">
+        <div class="card-header"><h2>Changes in {{ whats_new_version }}</h2></div>
+        <div class="card-body changes">
+            {{ whats_new }}
+            <p class="mb-0"><a href="changelog.html">Full changelog</a></p>
+        </div>
+    </section>
+
+</main>
+{{> footer }}
+{{> lightbox }}
+</body>
+</html>

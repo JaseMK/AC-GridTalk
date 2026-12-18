@@ -1,0 +1,25 @@
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-white" href="#main">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html"{{ current_index }}>
+                <span class="brand-lamp" aria-hidden="true"></span>GridTalk
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav"
+                    aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="site-nav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#install">Download</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#configuration">Configuration</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#troubleshooting">Troubleshooting</a></li>
+                    <li class="nav-item"><a class="nav-link{{ active_changelog }}" href="changelog.html"{{ current_changelog }}>Changelog</a></li>
+                    <li class="nav-item"><a class="nav-link{{ active_developers }}" href="developers.html"{{ current_developers }}>Developers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ repo_url }}">GitHub</a></li>
+                    <li class="nav-item d-flex align-items-center ms-lg-3 my-2 my-lg-0">
+                        <a class="btn btn-warning btn-sm fw-bold" href="https://buymeacoffee.com/zxlOwvV5ZG">☕ Buy me a coffee</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
