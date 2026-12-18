@@ -1,0 +1,235 @@
+/* GridTalk website: Bootstrap 5, plus a few touches of our own.
+   Sections are white cards on a light grey page, each with a tinted header strip.
+   Green comes from the overlay's own "talking" light and is used for downloads and links. */
+
+:root {
+    --gt-green: #177a32;
+    --gt-green-dark: #10632a;
+    --gt-header: #edf4ef;
+    --gt-screen: #1b222a;
+    --bs-body-font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-body-bg: #eef1f4;
+    --bs-link-color: var(--gt-green);
+    --bs-link-color-rgb: 23, 122, 50;
+    --bs-link-hover-color: var(--gt-green-dark);
+    --bs-link-hover-color-rgb: 16, 99, 42;
+    color-scheme: light;
+}
+
+body { font-size: 1.0625rem; }
+p, li { max-width: 75ch; }
+code { color: #a31a4f; }
+
+/* ---------------------------------------------------------------- Brand and navigation */
+
+.brand-lamp {
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    background: url(overlay/green.png) center / contain no-repeat;
+}
+.navbar .nav-link.active { box-shadow: inset 0 -2px 0 #2de646; }
+
+/* ---------------------------------------------------------------- Buttons in GridTalk green */
+
+.btn-success {
+    --bs-btn-bg: var(--gt-green);
+    --bs-btn-border-color: var(--gt-green);
+    --bs-btn-hover-bg: var(--gt-green-dark);
+    --bs-btn-hover-border-color: var(--gt-green-dark);
+    --bs-btn-active-bg: #0c5222;
+    --bs-btn-active-border-color: #0c5222;
+}
+.btn-outline-success {
+    --bs-btn-color: var(--gt-green);
+    --bs-btn-border-color: var(--gt-green);
+    --bs-btn-hover-bg: var(--gt-green);
+    --bs-btn-hover-border-color: var(--gt-green);
+    --bs-btn-active-bg: var(--gt-green);
+    --bs-btn-active-border-color: var(--gt-green);
+}
+
+/* ---------------------------------------------------------------- Section cards */
+
+.section-card { border: 1px solid #d9dfe5; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.section-card > .card-header {
+    background: var(--gt-header);
+    border-bottom: 2px solid var(--gt-green);
+    padding: 0.75rem 1.25rem;
+}
+.section-card > .card-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.section-card > .card-header h2::before {
+    content: "";
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: url(overlay/green.png) center / contain no-repeat;
+}
+.section-card .card-body { padding: 1.25rem 1.5rem; }
+.card-body h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; }
+
+.lede { font-size: 1.25rem; }
+.vr-note { --bs-alert-border-color: #b9dcc3; }
+
+/* ---------------------------------------------------------------- Overlay replica
+   Mirrors ac_app/GridTalk: 24px pills on a 28px pitch, a 20px lamp 5px into the pill,
+   white 14px Arial that turns bold while talking, all multiplied by --s. */
+
+.demo-screen {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem;
+    background: var(--gt-screen);
+    border-radius: var(--bs-border-radius);
+}
+.overlay {
+    --s: 1.35;
+    display: inline-block;
+    min-width: calc(150px * var(--s));
+    padding-bottom: calc(4px * var(--s));
+    background: rgba(40, 42, 45, 0.7);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+}
+.overlay-title {
+    height: calc(26px * var(--s));
+    padding-left: calc(9px * var(--s));
+    font-size: calc(12px * var(--s));
+    line-height: calc(26px * var(--s));
+    color: rgba(255, 255, 255, 0.85);
+}
+.overlay-rows { list-style: none; margin: 0; padding: 0; }
+.overlay-row {
+    position: relative;
+    max-width: none;
+    height: calc(24px * var(--s));
+    margin: 0 calc(6px * var(--s)) calc(4px * var(--s));
+    padding: 0 calc(16px * var(--s)) 0 calc(30px * var(--s));
+    font-size: calc(14px * var(--s));
+    line-height: calc(24px * var(--s));
+    white-space: nowrap;
+    background:
+        url(overlay/idle_left.png) left center / calc(12px * var(--s)) 100% no-repeat,
+        url(overlay/idle_right.png) right center / calc(12px * var(--s)) 100% no-repeat,
+        url(overlay/idle_middle.png) center / calc(100% - 24px * var(--s)) 100% no-repeat;
+}
+.overlay-row.is-talking {
+    font-weight: 700;
+    background-image: url(overlay/active_left.png), url(overlay/active_right.png), url(overlay/active_middle.png);
+}
+.lamp {
+    position: absolute;
+    left: calc(5px * var(--s));
+    top: calc(2px * var(--s));
+    width: calc(20px * var(--s));
+    height: calc(20px * var(--s));
+    background: url(overlay/red.png) center / contain no-repeat;
+}
+.is-talking .lamp { background-image: url(overlay/green.png); }
+
+/* ---------------------------------------------------------------- Screenshots */
+
+.shot a { display: block; cursor: zoom-in; }
+.shot img { transition: box-shadow 0.15s ease; }
+.shot a:hover img, .shot a:focus-visible img { box-shadow: 0 0 0 3px rgba(23, 122, 50, 0.45); }
+.shot-small { max-width: 22rem; }
+#shot-modal .modal-body img { max-height: 80vh; }
+
+/* ---------------------------------------------------------------- How it works */
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+.flow-box {
+    padding: 0.6rem 0.9rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+}
+.flow-name { display: block; font-weight: 700; }
+.flow-note { display: block; font-size: 0.92rem; color: var(--bs-secondary-color); }
+.flow-arrow { color: var(--bs-secondary-color); font-weight: 700; }
+
+/* ---------------------------------------------------------------- Download and install */
+
+.unsure { display: none; }
+#install:has(input[value="unsure"]:checked) .unsure { display: block; }
+#install:has(input[value="ts3"]:checked) .step-ts56,
+#install:has(input[value="ts56"]:checked) .step-ts3 { display: none; }
+
+.step {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-tertiary-bg);
+}
+.step h3 { margin-top: 0; }
+.step-number { color: var(--bs-secondary-color); font-weight: 400; }
+.step ol li + li { margin-top: 0.3rem; }
+.download { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; margin-bottom: 0.9rem; }
+.download-size { opacity: 0.85; font-size: 0.9rem; font-weight: 400; }
+.download-size:empty { display: none; }
+summary { cursor: pointer; font-weight: 700; }
+
+/* ---------------------------------------------------------------- Tables */
+
+.card-body td:first-child { font-weight: 700; }
+#configuration td:first-child, #troubleshooting td:first-child { min-width: 10rem; }
+.facts th { width: 7rem; background: var(--bs-tertiary-bg); }
+.facts td:first-child { font-weight: 400; }
+
+/* ---------------------------------------------------------------- Changelog */
+
+.changes ul { padding-left: 1.3rem; }
+.changes li + li { margin-top: 0.35rem; }
+.changes ul ul { margin-top: 0.35rem; }
+.release-date { font-size: 0.95rem; font-weight: 400; color: var(--bs-secondary-color); }
+
+/* ---------------------------------------------------------------- Developers */
+
+.toc { position: sticky; top: 1rem; }
+.toc .list-group-item { font-size: 0.93rem; }
+.prose h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--bs-border-color);
+    scroll-margin-top: 1rem;
+}
+.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose li + li { margin-top: 0.3rem; }
+pre {
+    position: relative;
+    padding: 0.9rem 1rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    font-size: 0.88rem;
+}
+pre code { color: inherit; }
+.copy-code { position: absolute; top: 0.45rem; right: 0.45rem; }
+.example figcaption { font-weight: 700; }
+.example pre { margin-top: 0.4rem; }
+
+/* ---------------------------------------------------------------- Footer */
+
+.site-footer a { color: #fff; }
+.site-footer a.btn { color: var(--bs-btn-color); }
+
+/* ---------------------------------------------------------------- Small screens */
+
+@media (max-width: 767.98px) {
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); margin-left: 1.25rem; }
+    .overlay { --s: 1.15; }
+    .demo-screen { padding: 1rem; }
+    #configuration td:first-child, #troubleshooting td:first-child { min-width: 7rem; }
+    .toc { position: static; }
+}

@@ -205,7 +205,20 @@ udp.close()
 
 ## Validation and integration checklist
 
-Install the development validator and check the schema/examples:
+Validate your sender's packets with any JSON Schema Draft 2020-12 validator.
+For example, in Python with the `jsonschema` package:
+
+```python
+import json
+from jsonschema import Draft202012Validator
+
+with open("gridtalk-v2.schema.json", encoding="utf-8") as schema_file:
+    validator = Draft202012Validator(json.load(schema_file))
+validator.validate(packet)  # raises jsonschema.ValidationError if the packet is invalid
+```
+
+<!-- site:skip -->
+In this repository, install the development validator and check the schema/examples:
 
 ```powershell
 python -m pip install -r requirements-dev.txt  # inside the venv described in the README
@@ -215,6 +228,8 @@ python tests/check.py --port 19999 --build-dir build-tests --schema
 
 The last command requires the native test build documented in the README.
 It validates real DLL packets against this schema, alongside receiver tests.
+<!-- /site:skip -->
+
 The schema cannot express cross-packet rules, `page < pages`, or unique member
 IDs across pages; sender tests must also check these semantic constraints.
 

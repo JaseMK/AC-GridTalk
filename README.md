@@ -3,6 +3,8 @@
 An in-game overlay for Assetto Corsa that shows who is in your TeamSpeak
 channel and who is talking right now.
 
+**Website: [jasemk.github.io/AC-GridTalk](https://jasemk.github.io/AC-GridTalk/)**
+
 - Everyone in your current TeamSpeak channel, with a red/green light that turns
   green while they transmit. Active speakers' names go bold; your own name is
   marked "(you)".
@@ -229,11 +231,28 @@ Actions runs the same suite on every push.
 2. Commit, then tag and push: `git tag vX.Y.Z` and `git push origin main vX.Y.Z`.
 3. The release workflow builds the DLL and relay, runs `tools/package.py`, and
    creates a **draft** GitHub release with the downloads attached. Review it on GitHub
-   and click *Publish*.
+   and click *Publish*. Publishing also updates the website's download buttons.
 
 To build the downloads locally instead, run `python tools/package.py` after
 the production build. It writes them to `dist\` and refuses a DLL or relay
 built for the test port or a different version.
+
+### Website
+
+The website is built from `site/` by `tools/build_site.py` and published by the
+`website` workflow to GitHub Pages (*Settings → Pages → Source: GitHub Actions*).
+It takes its download links from the latest **published** release, "what's new"
+and the changelog page from `CHANGELOG.md`, and the developer page from
+`docs/SENDER_PROTOCOL.md`, the schema and the example packets. Text between
+`<!-- site:skip -->` and `<!-- /site:skip -->` in the protocol doc is left off
+the site. Screenshots go in `site/images/` (see the README there).
+
+To preview it locally:
+
+```powershell
+python tools/build_site.py
+python -m http.server 8085 --directory build/site
+```
 
 ## Repository layout
 
@@ -244,7 +263,8 @@ built for the test port or a different version.
 | `ac_app/GridTalk/` | Assetto Corsa app (copied as-is into `apps/python`) |
 | `protocol/`, `docs/SENDER_PROTOCOL.md` | Wire protocol for other senders |
 | `tests/` | Native, overlay, schema and AC-runtime tests |
-| `tools/` | Packaging, packet listener, benchmark, UI texture and relay icon generators |
+| `tools/` | Packaging, packet listener, benchmark, UI texture and relay icon generators, website builder |
+| `site/` | Website pages, styles and screenshots (built by `tools/build_site.py`) |
 
 ## Licence
 
